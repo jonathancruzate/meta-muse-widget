@@ -33,8 +33,8 @@ nothing in this design inflates through RemoteViews.
 
 ### 2.1 The phone bridge (MacroDroid + Workers)
 
-From `~/workspace/custom-skills/local-phone-automations/SKILL.md` and
-the Worker sources in `~/workspace/cloudflare-workers/`:
+From `<workspace>/custom-skills/local-phone-automations/SKILL.md` and
+the Worker sources in `<workspace>/cloudflare-workers/`:
 
 - **Universal `Muse` MacroDroid macro** — one webhook URL, branched by
   `?do=…`. The URL is a capability secret held in a 0600 file on the
@@ -53,7 +53,7 @@ the Worker sources in `~/workspace/cloudflare-workers/`:
   - Legacy `/st-webhook/mode-*` paths route here (phone macros
     unchanged). The phone reconciles drift every ~5 min via Mode Poll.
   - Deploy is bindings-preserving via
-    `~/workspace/cloudflare-workers/mode-sync/deploy.py` — any new
+    `<workspace>/cloudflare-workers/mode-sync/deploy.py` — any new
     handler/secret added to this Worker MUST go through that pattern
     (a naive redeploy strips `secret_text` bindings; learned
     2026-10-14).
@@ -77,7 +77,7 @@ the Worker sources in `~/workspace/cloudflare-workers/`:
 
 - The brief compiles on the VM (06:30 ET base + in-place refreshes
   through the day) and lands as a snapshot:
-  `~/workspace/daily-brief/dashboard_snapshot.json` with keys
+  `<workspace>/daily-brief/dashboard_snapshot.json` with keys
   `brief_date`, `edition`, `generated_at`, `timezone`, `body`,
   `podcast_url`, `spark_supplement`, `decide_count`.
 - The compile pipeline already applies **privacy redaction** before
@@ -85,7 +85,7 @@ the Worker sources in `~/workspace/cloudflare-workers/`:
   snapshot, produced VM-side — the raw `body` never leaves the VM.
 - Nothing about the brief is currently reachable from the phone.
 
-### 2.3 `jonathancruzate.com` path inventory (route-specificity rule)
+### 2.3 `example.com` path inventory (route-specificity rule)
 
 Before proposing any new prefix, the live Worker-owned space is:
 
@@ -154,7 +154,7 @@ sounding attractive; the auth model is why it can't happen.
 
 ### Candidate C — Phone-side MacroDroid file drop
 
-A new MacroDroid macro (shipped by Muse, imported by Jonathan, per
+A new MacroDroid macro (shipped by Muse, imported by the user, per
 the standing macro rule) wakes on a schedule and on mode change,
 GETs what it needs — it may use the phone-held secrets, which already
 live on the phone legitimately — and writes a JSON file to a shared
@@ -171,7 +171,7 @@ MacroDroid cannot serve one.
   (the age label still protects honesty), and the brief half still
   needs a server endpoint for the macro to fetch — Candidate A's
   ingest work mostly reappears, plus a phone-side hop.
-- Highest setup friction: new macro import by Jonathan, a storage
+- Highest setup friction: new macro import by the user, a storage
   grant flow in the app, scoped-storage edge cases on Android 15.
 
 ### Scoring (1 = worst, 5 = best)
@@ -195,7 +195,7 @@ On Worker `mode-sync`, deployed via its existing bindings-preserving
 | `POST /mode-sync/panel-ingest` | `?secret=` = `POLL_SECRET` (existing) | VM producer only. Validates + caps the brief object (§5), stores it at KV key `panel:brief` with the Worker's receive time. |
 | `GET /panel-data/v1/<slug>` | slug == `PANEL_SLUG` (new Worker secret, constant-time) | Merges `panel:brief` + `mode:desired` + `mode:actual` into the §5 contract. `Cache-Control: no-store` (personal JSON must never sit in CDN cache). Wrong slug → plain 404, indistinguishable from an unknown path. |
 
-One new Cloudflare route: `jonathancruzate.com/panel-data*` →
+One new Cloudflare route: `example.com/panel-data*` →
 `mode-sync`. Per §2.3 it shadows nothing. The `/mode-sync/` prefix
 strip logic in `worker.js` gains a sibling branch for `/panel-data/`;
 no existing handler changes behaviour.
@@ -331,7 +331,7 @@ Rules:
    behaviour). Extend `deploy.py`'s secret sources with `PANEL_SLUG`;
    deploy bindings-preserving and verify all pre-existing bindings
    survive (read settings back, per the deploy script's own rule).
-2. **Cloudflare route**: add `jonathancruzate.com/panel-data*` →
+2. **Cloudflare route**: add `example.com/panel-data*` →
    `mode-sync`; before adding, re-enumerate live routes against §2.3
    and probe each neighbour path after (the specificity lesson).
 3. **Slug generation**: 128-bit random, stored as the Worker secret
@@ -342,7 +342,7 @@ Rules:
    POST to `panel-ingest`. Runs on every brief refresh; a failed
    POST is logged and never blocks the brief itself.
 
-### App-side (`~/workspace/metamuse-widget/`)
+### App-side (`<workspace>/metamuse-widget/`)
 
 5. **`PanelDataClient`** (new class): fetch, timeout, parse,
    cache read/write; no state held beyond the cache file.
@@ -367,7 +367,7 @@ Background refresh, push of any kind, mode *control* from the panel
 (the panel stays read-only; modes still run through Muse), ST
 `mode-latest` corroboration, widget-surface changes of any kind.
 
-## 9. Open questions for Jonathan (3, all concrete)
+## 9. Open questions for the user (3, all concrete)
 
 1. **Brief content on a capability-gated endpoint:** the distillate
    is pre-redacted and slug-gated, but it is fetchable by anyone

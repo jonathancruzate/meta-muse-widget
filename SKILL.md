@@ -1,11 +1,11 @@
 # Meta Muse Widget — Muse's home-screen front door to Muse
 
-The widget and companion app Muse built for Jonathan's Galaxy S24+:
+The widget and companion app Muse built for the user's Galaxy S24+:
 a search-bar widget, a live Muse panel (activity + widget), and an
 activities shortcut system for the Muse app (`com.facebook.aura`),
 all on stock One UI Home. It was built when Muse shipped no widgets
 of its own. **Placement status (2026-11-07): Muse now ships native
-Spaces widgets, and Jonathan replaced the Muse Panel widget on his
+Spaces widgets, and the user replaced the Muse Panel widget on his
 home screen with them — the Daily Brief space widget is the one he
 showed live that evening. Do not assume the Panel widget is placed
 or is his primary home-screen surface. **His decision the same
@@ -13,15 +13,15 @@ evening: keep this app for its search bar and shortcuts** — the app
 is not retired; only the Panel widget was replaced, and the panel
 data lane below stays as-is. A note of the change is in the
 project's GitHub README (Status note — 2026-11-07).** Project:
-`~/workspace/meta-muse-widget/` (public repo
+`<workspace>/meta-muse-widget/` (public repo
 `jonathancruzate/meta-muse-widget`); the full build history is
 `BUILD-REPORT.md` in that folder.
 
-This skill ships with the app (Jonathan's standing rule, 2026-11-03:
+This skill ships with the app (the user's standing rule, 2026-11-03:
 every APK we build carries a skill teaching Muse how to interact with
 and use it). The in-repo copy is
-`~/workspace/meta-muse-widget/SKILL.md`; the installed copy is
-`~/workspace/custom-skills/local-meta-muse-widget/SKILL.md`. They are
+`<workspace>/meta-muse-widget/SKILL.md`; the installed copy is
+`<workspace>/custom-skills/local-meta-muse-widget/SKILL.md`. They are
 the same document — update both in the same handling, always.
 
 ## Identity and version truth
@@ -155,7 +155,7 @@ READ_EXTERNAL_STORAGE ≤ API 32 (wallpaper for the glass pill).
 - Since v4.9.1 the panel endpoint is a **user setting**, not a
   build artifact: Customize → Panel data endpoint → paste the full
   URL. The app ships unconfigured and shows its "not configured"
-  state until then. Jonathan's endpoint value is a secret — it
+  state until then. the user's endpoint value is a secret — it
   lives in his phone's setting and server-side config; **never
   print it, and never bake it into a build** (the no-secrets guard
   fails the build if the retired slug value, either Worker secret,
@@ -163,7 +163,7 @@ READ_EXTERNAL_STORAGE ≤ API 32 (wallpaper for the glass pill).
 - Muse maintains the server side: the mode-sync Worker serves the
   merged panel JSON (brief distillate + house desired-vs-actual),
   and `tools/panel-brief-push.py` distills
-  `~/workspace/daily-brief/dashboard_snapshot.json` and posts it —
+  `<workspace>/daily-brief/dashboard_snapshot.json` and posts it —
   wired as a step of the daily-brief compile job; a failed push
   must never block the brief. Design record:
   `refs/LIVE-DATA-LANE-DESIGN.md`.
@@ -177,7 +177,7 @@ READ_EXTERNAL_STORAGE ≤ API 32 (wallpaper for the glass pill).
 Raw (non-Gradle) build, entirely from the project folder:
 
 ```
-cd ~/workspace/meta-muse-widget && ./build.sh
+cd <workspace>/meta-muse-widget && ./build.sh
 ```
 
 Vendored Android SDK in `tools/` (build-tools 35.0.0, platform
@@ -252,7 +252,7 @@ of its legacy shortcut handling; layout and rendering untouched).
 
 ## Workflow use
 
-- When Jonathan wants a Muse action from the home screen, the
+- When the user wants a Muse action from the home screen, the
   answer is an **activity**: check the picker's 27 first
   (`UriCatalog`) before proposing anything new, and remember new
   activities are prompt stems or ungated surfaces — never a new

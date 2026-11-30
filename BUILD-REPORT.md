@@ -31,7 +31,7 @@ SHA-256 `af53e78ae095c471fe614073e98c474411a10b5cbc576e924641e049e1edf961`.
 
 Discovered from the Muse app itself, not guessed:
 
-- Muse APK **13.0.0.4.159** — the exact build installed on Jonathan's
+- Muse APK **13.0.0.4.159** — the exact build installed on the user's
   Galaxy S24+ (device `app.info`) — pulled from APKMirror per the standing
   mirror rule. SHA-256
   `405f562771f0c2c5ba570ee918f82d2aa8a6aa3304d8cc348e6606b6186d2fdc`.
@@ -111,7 +111,7 @@ SEND_MULTIPLE, PROCESS_TEXT), and the FileProvider authority
    black); glass `#B8FFFFFF` light / `#C7121214` night (= rgba(18,18,20,.78),
    the §9 glass value); card radius 18.0dp in the compiled drawable;
    fontFamily `sans` (Roboto on Samsung). Kit facts cross-checked
-   (Jonathan's Figma copy, fileKey sweWqNrwx46BkcfhOr7jdw): dark
+   (the user's Figma copy, fileKey sweWqNrwx46BkcfhOr7jdw): dark
    container `#17171A`, Title 36, sentence-case labels, widget sizes.
    One deliberate spec-over-kit call: the kit's own primary `#387AFF` was
    NOT used — the spec/standard value `#0381FE` governs.
@@ -135,7 +135,7 @@ SEND_MULTIPLE, PROCESS_TEXT), and the FileProvider authority
 
 ## v4.1.1 addendum (2026-10-25, same night) — the URI failure, diagnosed and fixed
 
-Jonathan installed v4.0.0 and reported: every URI fails; only opening
+the user installed v4.0.0 and reported: every URI fails; only opening
 the app works. Diagnosis from the Muse APK's own code (handler +
 validator smali, kept in this folder):
 
@@ -177,7 +177,7 @@ Other v4.1.0 changes:
   previously merge.
 - **Theme options** (hub Widget settings → Color theme): "One UI
   (spec palette)", "System palette (Material You / Samsung)", or
-  "Stephany (muted pink)". Per Jonathan's direction the chosen color
+  "Stephany (muted pink)". Per the user's direction the chosen color
   is applied to the accent elements — the Muse logo's backing circle
   and the shortcut control (plus grid cells and hub accents); the bar
   itself stays One UI glass in every mode. System mode reads the
@@ -185,11 +185,11 @@ Other v4.1.0 changes:
   device's wallpaper-based Samsung color palette, light and dark;
   below API 31 it falls back to the spec palette. The Stephany theme
   is the muted pink of Stephany Garces's sweater (the one from when
-  they first met; photo supplied by Jonathan 2026-10-25): the accent
+  they first met; photo supplied by the user 2026-10-25): the accent
   `#B46C5D` is sampled from the sweater knit itself (median of lit
   patches), soft `#EFDBD6`, strong `#96544A`, with dark values
   `#C98374` / `#4A3532` / `#DCAFA4`. Naming note: the option is named
-  for **Stephany** — "Stef" is Muse's own name; Jonathan corrected an
+  for **Stephany** — "Muse" is Muse's own name; the user corrected an
   early build that conflated them, and the rename was applied through
   the code (resources, drawables, constants), not just the label.
 - Signed with the same key as v4.0.0, so v4.1.1 installs **over**
@@ -198,7 +198,7 @@ Other v4.1.0 changes:
 
 ## v4.5.3 note (2026-10-28) — the bisect lands: the logo hit-view was the break
 
-Jonathan's on-device bisect settled it: **v4.3.1 works** (he
+the user's on-device bisect settled it: **v4.3.1 works** (he
 reinstalled it and sent the APK back; its SHA-256 matches the
 local build, `eef95c23…`). A full binary diff of v4.3.1 vs
 v4.3.2 — same APK entry list throughout — isolates the entire
@@ -243,7 +243,7 @@ SHA-256
 
 ## v4.5.2 note (2026-10-27, evening) — swarm rollback to the v4.3.2 widget core
 
-v4.5.1 did not fix the widget either. Per Jonathan's direction
+v4.5.1 did not fix the widget either. Per the user's direction
 ("use the swarm and use online dev resources") plus his timeline
 fact — **the last version that worked well was before the Pixel
 theme was added** — an Agent Swarm Mode B council (Architect /
@@ -294,7 +294,7 @@ Same signing key; installs over v4.5.1 in place. SHA-256
 
 ## v4.5.1 note (2026-10-27) — the widget render fix + the app label
 
-Jonathan's follow-up screenshots localized the "Couldn't add
+the user's follow-up screenshots localized the "Couldn't add
 widget" failure properly: **the widget picker's own preview of
 the search bar shows the same error**. The preview is inflated
 by the host (One UI Home) from the layout alone — no app code
@@ -323,7 +323,7 @@ Same signing key; installs over v4.5.0 in place. SHA-256
 
 ## v4.5.0 note (2026-10-27) — the app is now just the settings page
 
-Jonathan's verdict after a morning with v4.4.x, in his words:
+the user's verdict after a morning with v4.4.x, in his words:
 the picked widget "is not usable because of uri and unneeded",
 the color-theme option and Customize were redundant, theming
 should reach the bar's left logo too, there was no settings
@@ -366,7 +366,7 @@ Same signing key; installs over v4.4.1 in place. SHA-256
 
 ## v4.4.1 note (2026-10-27) — the dynamic M (Pixel's color engine, traced)
 
-Jonathan's question — does the Pixel G recolor through "some
+the user's question — does the Pixel G recolor through "some
 kind of color engine"? — traced into the code with REA + agy
 (full evidence: `refs/REA-G-COLOR-ENGINE.md`). Verdict:
 
@@ -395,7 +395,7 @@ Same signing key; installs over v4.4.0 in place. SHA-256
 
 ## v4.4.0 note (2026-10-27) — the Pixel bar style (Material You)
 
-Jonathan's mapping: "One UI theme matches One UI, Material You
+the user's mapping: "One UI theme matches One UI, Material You
 matches Pixel." So the bar now has a **style**, separate from the
 color theme: Customize → **Bar style** → One UI (Samsung Finder
 bar) or **Pixel (Material You bar)**, global + per-widget like
@@ -420,7 +420,7 @@ Material You proper. Applied here:
   native colors; the accent theme tints only the shortcut.
 - Shortcut: a filled circle (surfaceContainerHighest tone,
   glyph baked in with its accent tint) — the circular end
-  button from Jonathan's screenshot. That button itself is
+  button from the user's screenshot. That button itself is
   Google-app furniture (no assets in the launcher package);
   here it presents our existing shortcut.
 - The ask page wears the same plate; One UI style is untouched.
@@ -430,7 +430,7 @@ Same signing key; installs over v4.3.2 in place. SHA-256
 
 ## v4.3.2 note (2026-10-27) — the logo opens the app; Stephany goes hidden
 
-Two of Jonathan's calls:
+Two of the user's calls:
 
 - **The logo on the left of the search-bar widget just opens the
   Muse app** (his words). The logo glyph was inside the bar's
@@ -465,7 +465,7 @@ Same signing key; installs over v4.3.1 in place. SHA-256
 
 ## v4.3.0 note (2026-10-26) — the surviving set (audited against Muse itself)
 
-Jonathan's catch before building: check nothing duplicates
+the user's catch before building: check nothing duplicates
 Muse's own features. Audit of the Muse 13.0.0.4.159 manifest
 killed the selection-menu item (native `AuraProcessTextActivity`),
 the share target (native `AuraShareIntentHandlerActivity`), and
@@ -611,7 +611,7 @@ v4.2.6 is rebuilt on it:
 - Same signing key; installs over v4.2.4 in place. SHA-256
   `28cbddadecf92b52ae5868cb8904b6d2fccde5fd5d220339e08b297554cd5f84`.
 
-## v4.2.4 note (2026-10-26) — container geometry + glass (Jonathan's diagnosis)
+## v4.2.4 note (2026-10-26) — container geometry + glass (the user's diagnosis)
 
 - **He was right about the container:** the Finder/Google bars are
   not widgets — they are launcher surfaces in the launcher's own
@@ -630,7 +630,7 @@ v4.2.6 is rebuilt on it:
 - Same signing key; installs over v4.2.3 in place. SHA-256
   `c8fc26d872759b60895e48fa9f015e304ea6d120858c9a6c1b161064b15d77bc`.
 
-## v4.2.3 note (2026-10-26) — size + theme scope (Jonathan's correction)
+## v4.2.3 note (2026-10-26) — size + theme scope (the user's correction)
 
 - **Logo size from Samsung's own metric:** the decomposed
   `apps_drawable_start_search_icon_size` is 24dp — the M logo now
@@ -650,7 +650,7 @@ v4.2.6 is rebuilt on it:
 
 The reference APKs were decomposed (One UI Home 18.0.07.59, Galaxy
 Finder 11.1.00.0, Google App 17.69.20; full record in
-`refs/REFS-FINDINGS.md`). Jonathan's pointer held: the Finder bar
+`refs/REFS-FINDINGS.md`). the user's pointer held: the Finder bar
 lives in One UI Home. Its exact values now replace my sampled ones:
 
 - Fill: #E9E9E9 light / **#3D3D3D** night (was #262628), at the
@@ -672,7 +672,7 @@ lives in One UI Home. Its exact values now replace my sampled ones:
 
 ## v4.2.1 note (2026-10-26)
 
-- **Logo fix (Jonathan's screenshot + supplied mark).** The old
+- **Logo fix (the user's screenshot + supplied mark).** The old
   circle logo PNG is an opaque full-bleed image, so the theme tint
   filled it into a solid accent blob (the blue circle in his dark-
   mode shot). Replaced everywhere the logo is tinted — search bar,
@@ -690,7 +690,7 @@ lives in One UI Home. Its exact values now replace my sampled ones:
 
 ## v4.2.0 note (2026-10-26)
 
-Google-widget-style customization, from Jonathan's screenshots of
+Google-widget-style customization, from the user's screenshots of
 the Google search widget's Customize screen:
 
 - **New Customize screen** (also the widgets' configure activity,
@@ -715,7 +715,7 @@ the Google search widget's Customize screen:
 ## v4.1.3 note (2026-10-26)
 
 The search-bar widget is remodeled on the **One UI 9 Finder bar**,
-using Jonathan's own home-screen screenshot as the reference (the
+using the user's own home-screen screenshot as the reference (the
 Finder pill sampled ≈ #939393 on screen — a translucent light fill;
 the solid equivalent is the spec component tone):
 
@@ -734,7 +734,7 @@ the solid equivalent is the spec component tone):
 ## v4.1.2 note (2026-10-25, later)
 
 - The Muse logo and the shortcut button already read as the same
-  size on device (Jonathan's check) — a planned size change was
+  size on device (the user's check) — a planned size change was
   dropped before it shipped.
 - The theme color now also **shades the Muse logo itself**
   (a color filter in the theme accent, over its soft backing circle),
@@ -748,10 +748,10 @@ the solid equivalent is the spec component tone):
 - Same signing key; installs over v4.1.1 in place. SHA-256
   `2709a8400bb0aeda537507a01ae815b3735462ab6bcdfb57d788810e6899e2e1`.
 
-## v4.6.0 note (2026-10-28) — Stef companion layer
+## v4.6.0 note (2026-10-28) — Muse companion layer
 
-The companion layer on stock One UI Home, per Jonathan's pick:
-no launcher replacement, Stef lives alongside One UI Home.
+The companion layer on stock One UI Home, per the user's pick:
+no launcher replacement, Muse lives alongside One UI Home.
 
 **What was added:**
 
@@ -761,10 +761,10 @@ no launcher replacement, Stef lives alongside One UI Home.
   viewing area on top, focus blocks below (bg_card, 18dp
   radius), 24dp side margins, ground #FAFAFA / #000000 night,
   Roboto (sans), sentence case. Top to bottom: a time-aware
-  greeting for Jonathan (Good morning / afternoon / evening,
+  greeting for the user (Good morning / afternoon / evening,
   32sp bold) with today's date (e.g. Wednesday, October 28) as
   a secondary subtitle; an **Up next** focus block; an **Ask
-  Stef** focus block (the Muse M logo row in the primary
+  Muse** focus block (the Muse M logo row in the primary
   #0381FE tint opens ComposeActivity, a Chat row calls
   Router.assist(ctx, null), and a New chat row goes through
   Router.dispatch with UriCatalog.MODE_ASSIST — the catalog's
@@ -774,15 +774,15 @@ no launcher replacement, Stef lives alongside One UI Home.
   com.samsung.android.oneconnect and Google Home
   com.google.android.apps.chromecast.app, launched by package
   with a toast fallback when absent, plus the note that modes
-  still run through Stef and these rows just open the apps);
-  and the footer "Stef companion v4.6.0 — on stock One UI Home".
-- **StefTileService** — a second QS tile labelled "Stef"
+  still run through Muse and these rows just open the apps);
+  and the footer "Muse companion v4.6.0 — on stock One UI Home".
+- **StefTileService** — a second QS tile labelled "Muse"
   (icon ic_person), copying AskTileService's pattern including
   the API 34 PendingIntent startActivityAndCollapse path and
   unlockAndRun on a locked device; opens StefPanelActivity.
   Registered in the manifest with BIND_QUICK_SETTINGS_TILE.
 - **App-icon shortcut** — a third shortcut in shortcuts.xml,
-  id "stef", short label "Stef today", icon ic_event.
+  id "stef", short label "Muse today", icon ic_event.
 - **Entry-point routing (chosen pattern):** StefPanelActivity
   stays exported=false. The shortcut routes exactly like the
   existing ask/new shortcuts — WidgetCustomizeActivity's
@@ -842,9 +842,9 @@ Same signing key; installs over v4.5.3 in place. APK
   always-update-GitHub rule) and an on-device install test — the adb lane
   is retired, so the install test is the first launch on the phone.
 
-## v4.6.1 note (2026-10-28) — renamed Stef → Muse
+## v4.6.1 note (2026-10-28) — renamed Muse → Muse
 
-Per Jonathan's order ("Call it Muse instead of Stef"), the
+Per the user's order ("Call it Muse instead of Muse"), the
 companion layer's persona name is Muse on every surface —
 the thing and every surface that references it, renamed in
 the same build:
@@ -863,8 +863,8 @@ the same build:
   chat key renamed (value "Chat" unchanged), footer "Muse
   companion v4.6.1 — on stock One UI Home", the Home controls
   note now reads "Modes still run through Muse", and the QS
-  tile label is "Muse". The greeting strings keep Jonathan's
-  name (they never said Stef). "Stephany" — the theme, a
+  tile label is "Muse". The greeting strings keep the user's
+  name (they never said Muse). "Stephany" — the theme, a
   different name — is untouched everywhere.
 - **No behaviour change:** same panel content, same
   CalendarContract Up next logic, same Router surfaces, same
@@ -874,11 +874,11 @@ the same build:
   and WidgetPrefs.java, widget_search_bar.xml, and
   widget_info_search.xml are untouched.
 
-**Verification:** grep for "Stef"/"stef" across src/, res/,
+**Verification:** grep for "Muse"/"stef" across src/, res/,
 AndroidManifest.xml, and build.sh returns zero hits (this
 report's dated history entries excepted); dexdump of
 build/dex/classes.dex lists MusePanelActivity and MuseTileService
-and no Stef* classes, and the dex contains zero "Stef" strings;
+and no Muse* classes, and the dex contains zero "Muse" strings;
 aapt2 badging reads versionCode 29, versionName 4.6.1 with
 READ_CALENDAR present; apksigner verify passes with the same
 signing key (cert SHA-256
@@ -893,13 +893,13 @@ APK `Muse-Widget-4.6.1.apk`, 414,880 bytes, SHA-256
 REA investigation (refs/REA-RENDER-DIFF-431.md) confirmed the root cause: v4.3.2's plain `<View>` iv_logo_hit — not RemoteViews-supported — broke host inflation from 4.3.2 through 4.5.2; the swarm's 4.3.2↔4.4.0 baseline hid it. v4.6.2 = v4.6.1 + a build-time render guard in build.sh that FAILS the build if the compiled widget layout contains a plain `E: View` or `iv_logo_hit` reappears in resources.arsc. Guard passed during this build. versionCode 30, sha256 183e9c473f5d21c2610f1775b40724f0fcd7be1bf17a7d674bb9b100ba591f66, same cert; provider byte-identical (d8916d3b…); compiled layout plain-View count 0. Delivered in the companion side chat, supersedes v4.6.1 for the clean-install gate test.
 
 ## v4.6.2 — ON-DEVICE VERDICT: WORKS (2026-10-28 02:22 EDT)
-Jonathan clean-installed v4.6.2: widget-picker preview renders, widget places and works. Render bug CLOSED. Root cause stands as the REA finding (plain `<View>` iv_logo_hit, 4.3.2–4.5.2). The render guard in build.sh is permanent.
+the user clean-installed v4.6.2: widget-picker preview renders, widget places and works. Render bug CLOSED. Root cause stands as the REA finding (plain `<View>` iv_logo_hit, 4.3.2–4.5.2). The render guard in build.sh is permanent.
 - GitHub sync (2026-10-28 02:2x): export tree reconciled to the v4.6.2 main tree and pushed to jonathancruzate/meta-muse-widget main as commit 1bf8ef0 (68 text files); stray root strings.xml deleted in 3f3bd49. v4.6.2 Release + topics BLOCKED: the GitHub connector's live tool catalogue has no create_release and no topics tool — a browser pass is still owed for the Release (with the APK asset) and the topics. Binary PNGs (16: 10 mipmaps, 6 drawable-nodpi incl. new ic_plus.png) could not ride the connector's UTF-8 snapshot push and remain stale/absent remotely.
 
 ## v4.7.0 — live-data lane (2026-10-28)
 
 The Muse panel goes live, per refs/LIVE-DATA-LANE-DESIGN.md
-(Candidate A) with Jonathan's approved defaults applied: (1)
+(Candidate A) with the user's approved defaults applied: (1)
 decide-kind highlights excluded in v1 — only the decide_count
 number renders ("N waiting on you"), no decide titles/details;
 health-adjacent items also excluded; (2) this slug-bearing build is
@@ -915,7 +915,7 @@ desired-vs-actual when out of sync, actual + report age otherwise.
 - `GET /panel-data/v1/<slug>`: merges `panel:brief` + `mode:desired`
   + `mode:actual` into the §5 contract, `Cache-Control: no-store`;
   wrong/missing slug → plain 404. New route
-  `jonathancruzate.com/panel-data*` → mode-sync (live routes
+  `example.com/panel-data*` → mode-sync (live routes
   re-enumerated first — no `/panel-*` existed; nothing shadowed).
 - New Worker secret `PANEL_SLUG` added via deploy.py's additive
   path; post-deploy read-back shows all pre-existing bindings
@@ -930,7 +930,7 @@ desired-vs-actual when out of sync, actual + report age otherwise.
   PanelConfig class. Rotation = replace file + redeploy + rebuild.
 
 **Producer:** `tools/panel-brief-push.py` reads
-`~/workspace/daily-brief/dashboard_snapshot.json`, distills (section
+`<workspace>/daily-brief/dashboard_snapshot.json`, distills (section
 kinds, health filter, caps; raw body never leaves the VM) and POSTs
 via curl with the existing POLL_SECRET; failure exits nonzero and
 must never block the brief. Dry-run verified against the real
@@ -979,18 +979,18 @@ manifest (grep-verified). github-export NOT updated for v4.7.0
 APK `Muse-Widget-4.7.0.apk`, 418,976 bytes, SHA-256
 `c631a69ba8f021a54108ab8009c48db740a902180731421a7b685d1ec1e30b15`.
 Sideload-only.
-- GitHub sync for v4.7.0 (2026-10-28): export tree reconciled to the v4.7.0 main tree (build.sh, strings.xml, MusePanelActivity, new PanelDataClient.java, tools/panel-brief-push.py, refs/LIVE-DATA-LANE-DESIGN.md; README gained a v4.7.0 section; secret scans clean — slug/POLL_SECRET/PHONE_PUSH_SECRET values all absent from the export; no new PNGs). The snapshot push itself did NOT land: four push-files attempts died on service restarts and one write-approval timeout; remote head verified unchanged at cf5823fb after each attempt. Manifest (71 paths, NUL-delimited) is staged at ~/workspace/metamuse-widget/push470-paths.bin — one push-files run against github-export/ completes the sync; append the sync record only after a confirmed SHA.
+- GitHub sync for v4.7.0 (2026-10-28): export tree reconciled to the v4.7.0 main tree (build.sh, strings.xml, MusePanelActivity, new PanelDataClient.java, tools/panel-brief-push.py, refs/LIVE-DATA-LANE-DESIGN.md; README gained a v4.7.0 section; secret scans clean — slug/POLL_SECRET/PHONE_PUSH_SECRET values all absent from the export; no new PNGs). The snapshot push itself did NOT land: four push-files attempts died on service restarts and one write-approval timeout; remote head verified unchanged at cf5823fb after each attempt. Manifest (71 paths, NUL-delimited) is staged at <workspace>/metamuse-widget/push470-paths.bin — one push-files run against github-export/ completes the sync; append the sync record only after a confirmed SHA.
 
 ## v4.8.1 note (2026-10-29) — the widget actually auto-refreshes now
 
-Jonathan's report (02:42 EDT): "The widget doesn't auto refresh."
+the user's report (02:42 EDT): "The widget doesn't auto refresh."
 Diagnosis, from the code and the lanes around it:
 
 - The panel widget's only automatic lane was
   `updatePeriodMillis` at the 30-minute floor. That delivery is
   a system hint — batched, deferred under Doze, and unreliable
   in practice for an app that isn't opened often. Every other
-  lane needed Jonathan: the in-widget Refresh tap, or opening
+  lane needed the user: the in-widget Refresh tap, or opening
   the panel (which pokes the widget). Between those, the house
   age, greeting, and Up Next simply froze at their last render.
 - The search bar widget had `updatePeriodMillis="0"` — it never
@@ -1031,11 +1031,11 @@ One honest limit: if One UI has put the app into deep sleep
 (Device care), even allow-while-idle alarms are held until the
 app is opened once — no build can override that from inside;
 the remedy is the app's battery setting (Unrestricted), which
-was flagged to Jonathan with the delivery.
+was flagged to the user with the delivery.
 
 ## v4.8.0 note (2026-10-28) — the panel is a widget now
 
-Jonathan's ask, verbatim intent: why not a widget that expands
+the user's ask, verbatim intent: why not a widget that expands
 dynamically up to full screen on the home screen, matching
 One UI 9 and Material You. So the panel is now ALSO a widget —
 a new provider beside the frozen search bar; the panel activity
@@ -1104,7 +1104,7 @@ is unchanged except one additive poke (below).
   TextView (21), ImageView (1) — all RemoteViews-supported;
   dex carries MusePanelWidgetProvider + PanelWidgetData.
   As ever, no emulator/install lane exists here, so no
-  rendered capture — the on-device check is Jonathan's first
+  rendered capture — the on-device check is the user's first
   add of the "Muse panel" widget. Slug posture unchanged:
   this build's slug came from the same local 0600 file;
   sideload-only, not published.
@@ -1116,7 +1116,7 @@ Same signing key; installs over v4.7.0 in place. APK
 
 ## v4.9.0 note (2026-10-29) — the activity picker, rebuilt on prompts instead of deep links
 
-Jonathan's idea (10:13 EDT): bring back the activity picker,
+the user's idea (10:13 EDT): bring back the activity picker,
 but do it the way the Muse app itself does Goals and Tracking —
 prefill the text ("I want to start a goal about ", "I want to
 start tracking ", …) instead of firing the deep links we can't
@@ -1169,7 +1169,7 @@ Same signing key; installs over v4.8.1 in place. APK
 
 ## v4.9.1 (2026-10-31) — panel endpoint becomes user-configurable; build-time slug injection REMOVED
 
-Jonathan's call (2026-10-31 10:49 EDT): instead of splitting the panel into a private app, the public app keeps the panel and every user configures their own endpoint. The private-app split was cancelled the same morning (a scaffold at ~/workspace/muse-panel/ was left untouched/unbuilt — no keystore, no APK).
+the user's call (2026-10-31 10:49 EDT): instead of splitting the panel into a private app, the public app keeps the panel and every user configures their own endpoint. The private-app split was cancelled the same morning (a scaffold at <workspace>/muse-panel/ was left untouched/unbuilt — no keystore, no APK).
 
 - **Removed:** the build.sh panel-config section (PanelConfig generation from keystore/panel-slug.txt) — deleted. No PanelConfig class exists in source, build, or APK. build/gen is now wiped at build start so a stale generated class can never ride along.
 - **PanelDataClient** reads the endpoint from SharedPreferences via new WidgetPrefs accessors (`panel_endpoint_url` key): `panelEndpoint()` / `setPanelEndpoint()` / `clearPanelEndpoint()`. The pasted URL is treated as an opaque whole; fetch/cache/refresh/age behavior unchanged from v4.7+. `isConfigured()` now takes a Context (call sites: MusePanelActivity ×2, MusePanelWidgetProvider ×2). UA bumped to MuseWidget/4.9.1.
@@ -1184,7 +1184,7 @@ Jonathan's call (2026-10-31 10:49 EDT): instead of splitting the panel into a pr
 
 Context: v4.9.1 shipped this morning as the public release —
 the panel endpoint moved out of the build into a user setting
-(Customize → Panel data endpoint), the picker intact. Jonathan
+(Customize → Panel data endpoint), the picker intact. the user
 then reported (11:04 EDT): "I'm not seeing it in the app." He
 was right in the way that matters: opening the app lands on the
 Customize screen, and Activities wasn't there — its only doors
@@ -1211,7 +1211,7 @@ SHA-256
 
 ## v4.10.0 note (2026-10-31) — the shortcut panel is back, on activities; the bar button takes any activity
 
-Jonathan's ask (11:10 EDT): a shortcut panel like the old
+the user's ask (11:10 EDT): a shortcut panel like the old
 grid, addable in Settings like before, filled with the new
 activities — and the search-bar widget's shortcut button
 assignable to any of these activities too. The old grid died
@@ -1267,7 +1267,7 @@ v4.9.2 in place. APK `Muse-Widget-4.10.0.apk`, SHA-256
 
 ## v4.11.0 note (2026-11-01) — package + APK renamed to match the GitHub project name
 
-Jonathan's order (2026-11-01): every APK and package name
+the user's order (2026-11-01): every APK and package name
 matches its GitHub project name, reinstall accepted. This
 project's repo is `jonathancruzate/meta-muse-widget`, so:
 
@@ -1302,7 +1302,7 @@ project's repo is `jonathancruzate/meta-muse-widget`, so:
 **Cert supersession (2026-11-01, later the same day):** the
 "Same signing key (cert SHA-256 34ef6099…)" verification above
 describes the FIRST v4.11.0 build (APK SHA-256 d19ed076…),
-which was never released. Per Jonathan's order that no "One UI 9"
+which was never released. Per the user's order that no "One UI 9"
 trace remain in the package identity, that build was superseded
 by a re-signed v4.11.0 (same versionCode 38 / versionName
 4.11.0) under a NEW keystore: DN `CN=Meta Muse Widget,
@@ -1323,7 +1323,7 @@ label "Muse Widget".
 
 ## v4.12.0 note (2026-11-01) — Voice mode shortcut now uses the accessibility workaround
 
-Jonathan's order (2026-11-01): replace the widget's Voice
+the user's order (2026-11-01): replace the widget's Voice
 shortcut with the accessibility workaround built for the Muse
 Voice Mode Shortcut app.
 
@@ -1368,7 +1368,7 @@ Voice Mode Shortcut app.
 
 ## v4.12.1 note (2026-11-01) — nonfunctional URI shortcuts removed; Voice label restored
 
-Jonathan's orders (2026-11-01): remove any nonfunctional URI
+the user's orders (2026-11-01): remove any nonfunctional URI
 shortcuts, and rename the "Voice mode" activity back to just
 Voice.
 
@@ -1412,7 +1412,7 @@ Voice.
 
 ## Placement note (2026-11-07) — not a build
 
-Muse shipped native home-screen widgets for Spaces. Jonathan
+Muse shipped native home-screen widgets for Spaces. the user
 replaced the Muse Panel widget on his home screen with them
 (the Daily Brief space widget is the one shown, verified live
 against the brief payload that evening: 7:37 PM update, 53°
@@ -1428,7 +1428,7 @@ at his request.
 
 The Muse Widget app becomes the Muse Launcher Pack (design:
 `Muse-Launcher-Pack-Design.md` in the companion-layer goal;
-execution ordered by Jonathan 2026-11-12 04:19 EST, swarm
+execution ordered by the user 2026-11-12 04:19 EST, swarm
 #sprint-20261112-launcher-pack-execution). Same package, same
 signing key, install-over upgrade from v4.12.2; the app label
 is now "Muse Launcher Pack" (design D1).
@@ -1514,7 +1514,7 @@ is now "Muse Launcher Pack" (design D1).
   SleepSessionRecords through framework Health Connect
   (API 34+, TimeInstantRangeFilter.Builder shape), caches a
   one-line summary on device only. No grant = designed empty
-  state; the grant stays Jonathan's in Health Connect.
+  state; the grant stays the user's in Health Connect.
   android.permission.health.READ_SLEEP declared.
 - **Wizard** gains the Health Connect row with the HC
   settings intent.
@@ -1530,14 +1530,14 @@ is now "Muse Launcher Pack" (design D1).
 
 ## v5.3.0 (versionCode 45) — Muse-app aesthetic match, 2026-11-13
 
-At Jonathan's order ("aesthetically match the existing muse apps
+At the user's order ("aesthetically match the existing muse apps
 from the muse android app by decomposing the muse apk"), the
 official Muse app (com.facebook.aura 13.0.0.4.159, quarantine
 copy) was decomposed: apktool resources decode + jadx 1.5.1
 single-class decompilation of the VDS Compose theme classes
 (BaseColors, AuraColorsPaletteKt, the six semantic color classes,
 AuraShapesKt, AuraBrushesKt, typography). Full token set:
-~/workspace/muse-ux-ui-rea/MUSE-DESIGN-TOKENS.md.
+<workspace>/muse-ux-ui-rea/MUSE-DESIGN-TOKENS.md.
 
 Findings applied: the Muse app's identity is a neutral gray
 system (light background #FCFCFC, card #FFFFFF, text #111112
@@ -1559,7 +1559,7 @@ night-dim card #1B1B1D to #1F1F1F, action cell radius 14 to
 colors to VDS dark (accent #007FFD, primary #F5F5F5, secondary
 #99F5F5F5); new bg_muse_gradient drawable (the signature
 gradient at card radius). Kept deliberately: the Stephany
-sweater accent (Jonathan's own direction for the logo backing)
+sweater accent (the user's own direction for the logo backing)
 and the One UI glass/finder/nowbar values (frozen search-bar
 surface family). Typography stays the system font; the Muse
 app's Optimistic is proprietary and is not bundled (noted
@@ -1575,7 +1575,7 @@ dumpsys (versionCode 45, versionName 5.3.0).
 
 ## v5.3.1 (code 46) — 2026-11-13: widget text matched to Muse's Spaces widgets
 
-Per Jonathan's order, the pack's name and update-time text now uses
+Per the user's order, the pack's name and update-time text now uses
 the exact metrics of the Muse app's own Spaces widgets, extracted
 from his installed Muse app (15.0.0.3.156, pulled from the phone;
 the 13.0.0.4.159 reference build predates the widgets, manifest has
