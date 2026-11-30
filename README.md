@@ -238,7 +238,7 @@ entries) and the design document in the companion-layer goal.
 - **Muse QS tile** (`MuseTileService`) and a **"Muse today"**
   long-press shortcut open the panel; the **Ask Muse** QS tile and
   shortcut open the ask page.
-- Renamed **Stef → Muse** throughout (v4.6.1).
+- Renamed **Muse → Muse** throughout (v4.6.1).
 
 ## Search-bar styles
 
