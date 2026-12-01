@@ -4,6 +4,20 @@ Home-screen widget and **Muse companion layer** for **Muse from Meta**
 (`com.facebook.aura`) on Samsung Galaxy devices, running on stock
 One UI Home. Current release: **v5.2.0 — Muse Launcher Pack**.
 
+## Screenshots
+
+![Muse Widget Customize screen](docs/screenshots/widget-customize-top.png)
+
+*The Customize screen: live preview of the Muse bar, bar style, theme, and transparency.*
+
+![Muse Widget Customize screen, shortcut panel](docs/screenshots/widget-customize-scrolled.png)
+
+*Further down: the shortcut panel and voice mode settings.*
+
+![Muse Widget shortcut picker](docs/screenshots/widget-picker.png)
+
+*Picking the right-button shortcut.*
+
 ## Status note — 2026-11-07: the Panel widget steps aside; the app stays
 
 Muse now ships its own home-screen widgets for Spaces. On
